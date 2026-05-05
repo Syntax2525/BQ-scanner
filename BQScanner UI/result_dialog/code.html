@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&amp;family=Space+Grotesk:wght@300;400;500;600;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-surface": "#1a1c1c",
+                    "inverse-primary": "#ffb59d",
+                    "on-primary-container": "#5f1900",
+                    "error": "#ba1a1a",
+                    "surface": "#f9f9f9",
+                    "on-primary": "#ffffff",
+                    "on-tertiary-container": "#323131",
+                    "surface-dim": "#dadada",
+                    "tertiary-fixed": "#e5e2e1",
+                    "on-surface-variant": "#594139",
+                    "secondary-container": "#68abff",
+                    "inverse-on-surface": "#f0f1f1",
+                    "surface-container-highest": "#e2e2e2",
+                    "secondary-fixed": "#d4e3ff",
+                    "on-error": "#ffffff",
+                    "outline-variant": "#e1bfb5",
+                    "surface-bright": "#f9f9f9",
+                    "primary-container": "#ff6b35",
+                    "secondary": "#0060ac",
+                    "primary-fixed-dim": "#ffb59d",
+                    "tertiary": "#5f5e5e",
+                    "secondary-fixed-dim": "#a4c9ff",
+                    "on-tertiary-fixed": "#1b1c1c",
+                    "tertiary-fixed-dim": "#c8c6c5",
+                    "surface-tint": "#ab3500",
+                    "outline": "#8d7168",
+                    "on-error-container": "#93000a",
+                    "on-tertiary": "#ffffff",
+                    "inverse-surface": "#2f3131",
+                    "on-secondary-fixed": "#001c39",
+                    "on-secondary-fixed-variant": "#004883",
+                    "on-secondary-container": "#003e73",
+                    "on-tertiary-fixed-variant": "#474746",
+                    "error-container": "#ffdad6",
+                    "surface-variant": "#e2e2e2",
+                    "on-primary-fixed": "#390c00",
+                    "on-primary-fixed-variant": "#832600",
+                    "surface-container-lowest": "#ffffff",
+                    "primary": "#ab3500",
+                    "surface-container-low": "#f3f3f3",
+                    "tertiary-container": "#9b9999",
+                    "background": "#f9f9f9",
+                    "on-secondary": "#ffffff",
+                    "on-background": "#1a1c1c",
+                    "surface-container": "#eeeeee",
+                    "primary-fixed": "#ffdbd0",
+                    "surface-container-high": "#e8e8e8"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "gutter": "12px",
+                    "stack-md": "8px",
+                    "stack-lg": "16px",
+                    "margin-mobile": "16px",
+                    "unit": "8px",
+                    "inset-squish": "8px 16px",
+                    "inset-stretch": "16px 24px",
+                    "stack-sm": "4px"
+            },
+            "fontFamily": {
+                    "title-lg": ["Inter"],
+                    "body-md": ["Inter"],
+                    "display-lg": ["Space Grotesk"],
+                    "headline-md": ["Space Grotesk"],
+                    "body-lg": ["Inter"],
+                    "headline-lg": ["Space Grotesk"],
+                    "title-md": ["Inter"],
+                    "label-lg": ["Inter"],
+                    "label-sm": ["Inter"]
+            },
+            "fontSize": {
+                    "title-lg": ["22px", {"lineHeight": "28px", "fontWeight": "500"}],
+                    "body-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.25px", "fontWeight": "400"}],
+                    "display-lg": ["57px", {"lineHeight": "64px", "letterSpacing": "-0.25px", "fontWeight": "700"}],
+                    "headline-md": ["28px", {"lineHeight": "36px", "fontWeight": "600"}],
+                    "body-lg": ["16px", {"lineHeight": "24px", "letterSpacing": "0.5px", "fontWeight": "400"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "600"}],
+                    "title-md": ["16px", {"lineHeight": "24px", "letterSpacing": "0.15px", "fontWeight": "500"}],
+                    "label-lg": ["14px", {"lineHeight": "20px", "letterSpacing": "0.1px", "fontWeight": "500"}],
+                    "label-sm": ["11px", {"lineHeight": "16px", "letterSpacing": "0.5px", "fontWeight": "500"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            line-height: 1;
+            text-transform: none;
+            letter-spacing: normal;
+            word-wrap: normal;
+            white-space: nowrap;
+            direction: ltr;
+        }
+        .scanner-viewfinder {
+            position: relative;
+            width: 260px;
+            height: 260px;
+            border: 3px solid #FF6B35;
+            border-radius: 24px;
+            box-shadow: 0 0 0 4000px rgba(0, 0, 0, 0.5);
+        }
+        .scanner-viewfinder::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: #FF6B35;
+            box-shadow: 0 0 15px #FF6B35;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface font-body-md overflow-hidden">
+<!-- Mock Background: Scanner Screen -->
+<div class="relative h-screen w-full flex items-center justify-center overflow-hidden">
+<div class="absolute inset-0 z-0">
+<img class="w-full h-full object-cover" data-alt="high-tech microchip surface with neon orange glowing paths and metallic components in soft focus depth of field" src="https://lh3.googleusercontent.com/aida-public/AB6AXuClOjW27YUgBcxxubfOj2JVa8RoGiO9Db_t-QvC75bSr_IMi4wYUkxhOYkRXI_gTtCwQgjTuvXUyFGI3kD3Tn3BHVaMjDdFfewf8oCfUx91wcgaTfGRaNJGWxg9hcre4bEGDK0UpkJL3COT57FNZZ8bMQeouyug7Zke4PDhx8t8qAfcW6fzooPuRTTnk9B_qOcv7_p7rjK4Fgx_iNIkyrwlqTjlpSVUIX7FlwE4107080CPzLLBKiLB38r9xaVK_vTs5LnulSgySTV1"/>
+</div>
+<!-- Viewfinder UI (Mocking the app screen below the modal) -->
+<div class="scanner-viewfinder z-10 opacity-50"></div>
+<!-- Top Bar (Suppressed but here for context) -->
+<header class="fixed top-0 left-0 w-full flex items-center justify-between px-4 h-16 bg-white/20 backdrop-blur-sm z-20">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-[#FF6B35]" data-icon="qr_code_scanner">qr_code_scanner</span>
+<span class="font-headline-md text-title-lg text-white font-bold tracking-tight">BQ Scanner</span>
+</div>
+<span class="material-symbols-outlined text-white" data-icon="flashlight_on">flashlight_on</span>
+</header>
+<!-- Modal Overlay -->
+<div class="fixed inset-0 z-50 flex items-center justify-center px-4 bg-black/60 backdrop-blur-md">
+<!-- Modal Card -->
+<div class="w-full max-w-sm bg-surface-container-lowest rounded-[32px] shadow-2xl relative overflow-hidden flex flex-col border border-white/10 animate-in fade-in zoom-in duration-300">
+<!-- Close Button -->
+<button class="absolute top-4 right-4 p-2 rounded-full hover:bg-surface-container-highest transition-colors active:scale-95">
+<span class="material-symbols-outlined text-outline" data-icon="close">close</span>
+</button>
+<!-- Header -->
+<div class="pt-10 pb-6 px-6 flex flex-col items-center">
+<div class="w-16 h-16 bg-secondary-container/10 rounded-3xl flex items-center justify-center mb-4">
+<span class="material-symbols-outlined text-secondary text-4xl" data-icon="language" style="font-variation-settings: 'FILL' 1;">language</span>
+</div>
+<h2 class="font-headline-md text-headline-md text-on-surface">Scan Result</h2>
+<p class="font-label-lg text-label-lg text-outline mt-1">URL Detected</p>
+</div>
+<!-- Body / Scanned Text Block -->
+<div class="px-6 pb-8">
+<div class="bg-surface-container-low border border-outline-variant p-5 rounded-2xl break-all">
+<p class="font-body-lg text-body-lg text-on-surface leading-relaxed text-center">
+                            https://www.bqscanner.app/verify/auth_token_889234x99
+                        </p>
+</div>
+</div>
+<!-- Action Stack -->
+<div class="px-6 pb-10 flex flex-col gap-3">
+<!-- Primary Action -->
+<button class="w-full h-14 bg-primary-container text-on-primary font-title-md text-title-md rounded-2xl flex items-center justify-center gap-2 hover:opacity-90 active:scale-[0.98] transition-all shadow-lg shadow-primary-container/20">
+<span class="material-symbols-outlined" data-icon="open_in_new">open_in_new</span>
+                        Open in Browser
+                    </button>
+<!-- Secondary Action -->
+<button class="w-full h-14 bg-secondary-container/15 text-secondary font-title-md text-title-md rounded-2xl flex items-center justify-center gap-2 hover:bg-secondary-container/25 active:scale-[0.98] transition-all">
+<span class="material-symbols-outlined" data-icon="content_copy">content_copy</span>
+                        Copy to Clipboard
+                    </button>
+<!-- Text Action -->
+<button class="w-full h-12 text-tertiary font-title-md text-title-md rounded-2xl flex items-center justify-center gap-2 hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined" data-icon="share">share</span>
+                        Share
+                    </button>
+</div>
+<!-- Technical Footer Decoration -->
+<div class="h-1.5 w-full bg-gradient-to-r from-primary-container via-secondary to-primary-container opacity-20"></div>
+</div>
+</div>
+</div>
+<!-- Bottom Navigation Mock (Behind Modal Blur) -->
+<nav class="fixed bottom-0 left-0 w-full flex justify-around items-center px-4 pb-safe pt-2 h-20 bg-white/10 backdrop-blur-lg border-t border-white/5 z-0">
+<div class="flex flex-col items-center justify-center text-white/50">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span class="font-label-sm text-[12px]">Home</span>
+</div>
+<div class="flex flex-col items-center justify-center bg-white/20 text-white rounded-2xl px-5 py-1">
+<span class="material-symbols-outlined" data-icon="qr_code_scanner" style="font-variation-settings: 'FILL' 1;">qr_code_scanner</span>
+<span class="font-label-sm text-[12px]">Scan</span>
+</div>
+<div class="flex flex-col items-center justify-center text-white/50">
+<span class="material-symbols-outlined" data-icon="history">history</span>
+<span class="font-label-sm text-[12px]">History</span>
+</div>
+</nav>
+</body></html>

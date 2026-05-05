@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:padding="24dp"
+    android:background="@drawable/dialog_background">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:layout_marginBottom="16dp">
+
+        <ImageView
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:src="@drawable/ic_qr_scanner"
+            android:background="@drawable/pscanner"
+            android:padding="8dp"
+            android:layout_marginEnd="12dp" />
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="@string/scan_result"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            android:textColor="@color/BQScanner_text" />
+
+        <ImageView
+            android:id="@+id/btnClose"
+            android:layout_width="24dp"
+            android:layout_height="24dp"
+            android:src="@drawable/ic_close"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:padding="4dp" />
+
+    </LinearLayout>
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/content"
+        android:textSize="14sp"
+        android:textStyle="bold"
+        android:textColor="@color/BQScanner_text_secondary"
+        android:layout_marginBottom="8dp" />
+
+    <TextView
+        android:id="@+id/tvQrContent"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="QR Code content will appear here"
+        android:textSize="16sp"
+        android:textColor="@color/BQScanner_text"
+        android:background="@drawable/text_background"
+        android:padding="16dp"
+        android:layout_marginBottom="20dp" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:gravity="end">
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnOpen"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:text="@string/open_in_browser"
+            android:textColor="@color/white"
+            app:cornerRadius="20dp"
+            app:backgroundTint="@color/BQScanner_primary"
+            android:layout_marginBottom="8dp" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnCopy"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:text="@string/copy_to_clipboard"
+            android:textColor="@color/BQScanner_primary"
+            app:cornerRadius="20dp"
+            app:backgroundTint="@android:color/transparent"
+            app:strokeColor="@color/BQScanner_primary"
+            app:strokeWidth="1dp"
+            android:layout_marginBottom="8dp" />
+
+        <com.google.android.material.button.MaterialButton
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:text="@string/share"
+            android:textColor="@color/BQScanner_text"
+            app:cornerRadius="20dp"
+            app:backgroundTint="@color/BQScanner_surface"
+            app:strokeColor="@color/BQScanner_surface_variant"
+            app:strokeWidth="1dp" />
+    </LinearLayout>
+
+</LinearLayout>
+

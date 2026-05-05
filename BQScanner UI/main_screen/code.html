@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>BQ Scanner - Fast &amp; Reliable</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700;900&amp;family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-surface": "#1a1c1c",
+                      "inverse-primary": "#ffb59d",
+                      "on-primary-container": "#5f1900",
+                      "error": "#ba1a1a",
+                      "surface": "#f9f9f9",
+                      "on-primary": "#ffffff",
+                      "on-tertiary-container": "#323131",
+                      "surface-dim": "#dadada",
+                      "tertiary-fixed": "#e5e2e1",
+                      "on-surface-variant": "#594139",
+                      "secondary-container": "#68abff",
+                      "inverse-on-surface": "#f0f1f1",
+                      "surface-container-highest": "#e2e2e2",
+                      "secondary-fixed": "#d4e3ff",
+                      "on-error": "#ffffff",
+                      "outline-variant": "#e1bfb5",
+                      "surface-bright": "#f9f9f9",
+                      "primary-container": "#ff6b35",
+                      "secondary": "#0060ac",
+                      "primary-fixed-dim": "#ffb59d",
+                      "tertiary": "#5f5e5e",
+                      "secondary-fixed-dim": "#a4c9ff",
+                      "on-tertiary-fixed": "#1b1c1c",
+                      "tertiary-fixed-dim": "#c8c6c5",
+                      "surface-tint": "#ab3500",
+                      "outline": "#8d7168",
+                      "on-error-container": "#93000a",
+                      "on-tertiary": "#ffffff",
+                      "inverse-surface": "#2f3131",
+                      "on-secondary-fixed": "#001c39",
+                      "on-secondary-fixed-variant": "#004883",
+                      "on-secondary-container": "#003e73",
+                      "on-tertiary-fixed-variant": "#474746",
+                      "error-container": "#ffdad6",
+                      "surface-variant": "#e2e2e2",
+                      "on-primary-fixed": "#390c00",
+                      "on-primary-fixed-variant": "#832600",
+                      "surface-container-lowest": "#ffffff",
+                      "primary": "#ab3500",
+                      "surface-container-low": "#f3f3f3",
+                      "tertiary-container": "#9b9999",
+                      "background": "#f9f9f9",
+                      "on-secondary": "#ffffff",
+                      "on-background": "#1a1c1c",
+                      "surface-container": "#eeeeee",
+                      "primary-fixed": "#ffdbd0",
+                      "surface-container-high": "#e8e8e8"
+              },
+              "borderRadius": {
+                      "DEFAULT": "4px",
+                      "lg": "8px",
+                      "xl": "12px",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "gutter": "12px",
+                      "stack-md": "8px",
+                      "stack-lg": "16px",
+                      "margin-mobile": "16px",
+                      "unit": "8px",
+                      "inset-squish": "8px 16px",
+                      "inset-stretch": "16px 24px",
+                      "stack-sm": "4px"
+              },
+              "fontFamily": {
+                      "title-lg": ["Inter"],
+                      "body-md": ["Inter"],
+                      "display-lg": ["Space Grotesk"],
+                      "headline-md": ["Space Grotesk"],
+                      "body-lg": ["Inter"],
+                      "headline-lg": ["Space Grotesk"],
+                      "title-md": ["Inter"],
+                      "label-lg": ["Inter"],
+                      "label-sm": ["Inter"]
+              },
+              "fontSize": {
+                      "title-lg": ["22px", {"lineHeight": "28px", "fontWeight": "500"}],
+                      "body-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.25px", "fontWeight": "400"}],
+                      "display-lg": ["57px", {"lineHeight": "64px", "letterSpacing": "-0.25px", "fontWeight": "700"}],
+                      "headline-md": ["28px", {"lineHeight": "36px", "fontWeight": "600"}],
+                      "body-lg": ["16px", {"lineHeight": "24px", "letterSpacing": "0.5px", "fontWeight": "400"}],
+                      "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "600"}],
+                      "title-md": ["16px", {"lineHeight": "24px", "letterSpacing": "0.15px", "fontWeight": "500"}],
+                      "label-lg": ["14px", {"lineHeight": "20px", "letterSpacing": "0.1px", "fontWeight": "500"}],
+                      "label-sm": ["11px", {"lineHeight": "16px", "letterSpacing": "0.5px", "fontWeight": "500"}]
+              }
+            },
+          },
+        }
+      </script>
+<style>
+        .geometric-bg {
+            background-color: #FAFAFA;
+            background-image: radial-gradient(#FF6B35 0.5px, transparent 0.5px);
+            background-size: 24px 24px;
+            background-position: 0 0;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface font-body-md min-h-screen pb-24 geometric-bg">
+<header class="bg-white dark:bg-zinc-950 border-b border-zinc-100 dark:border-zinc-800 shadow-sm dark:shadow-none docked full-width top-0 z-50 flex items-center justify-between px-4 h-16 w-full sticky">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[#FF6B35] text-2xl" data-icon="qr_code_scanner">qr_code_scanner</span>
+<h1 class="font-['Space_Grotesk'] font-bold tracking-tight text-xl text-[#FF6B35]">BQ Scanner</h1>
+</div>
+<div class="flex gap-4">
+<button class="text-zinc-500 hover:bg-zinc-50 dark:hover:bg-zinc-900 p-2 rounded-full transition-colors duration-200">
+<span class="material-symbols-outlined" data-icon="search">search</span>
+</button>
+<button class="text-zinc-500 hover:bg-zinc-50 dark:hover:bg-zinc-900 p-2 rounded-full transition-colors duration-200">
+<span class="material-symbols-outlined" data-icon="account_circle">account_circle</span>
+</button>
+</div>
+</header>
+<main class="max-w-md mx-auto px-margin-mobile pt-10 flex flex-col items-center">
+<section class="text-center mb-12">
+<div class="relative w-48 h-48 mx-auto mb-8 bg-white rounded-[32px] shadow-lg flex items-center justify-center border-4 border-primary-container/20 overflow-hidden">
+<div class="absolute inset-0 opacity-5">
+<img alt="QR Code Pattern" class="w-full h-full object-cover" data-alt="minimalist aesthetic background with faint light orange geometric patterns and QR code inspired shapes" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDVOO2ZWHONBWP_DZN-kLwh-AcBsJVYAqiqXbigAwjlzSFud-gzxv74UfkDZrZhPhH6aekj9D558PWOTS8dKVP1Xp7DiK3JzdtfKnelNjPkzn9_Ycf1DvI7qp02MJBUp5phKgF1QO6xRv4Et141B9y9F913UQ7fX35UWwd7do0EeFhIomOPf-P4ngaANFZKeqxXUZ78kkyF9CuGi-6gW27P-fvHhk1g-O9SrEKil_PmHPkFZgEFrGaVf-YwHWbbNUy88kNBWGFG2yTb"/>
+</div>
+<div class="relative z-10 flex flex-col items-center">
+<span class="material-symbols-outlined text-[#FF6B35] text-7xl font-light" data-icon="qr_code_scanner">qr_code_scanner</span>
+<div class="absolute -inset-4 border-2 border-[#FF6B35] rounded-3xl animate-pulse opacity-40"></div>
+</div>
+</div>
+<h2 class="font-headline-lg text-on-surface mb-2">BQ Scanner</h2>
+<p class="font-body-lg text-tertiary px-4">Scan QR codes and barcodes to access events</p>
+</section>
+<section class="w-full mb-12 px-4">
+<button class="w-full bg-[#FF6B35] text-white py-5 rounded-2xl font-title-md shadow-lg shadow-[#FF6B35]/20 hover:scale-[1.02] active:scale-95 transition-all duration-200 flex items-center justify-center gap-3">
+<span class="material-symbols-outlined" data-icon="center_focus_weak" style="font-variation-settings: 'FILL' 1;">center_focus_weak</span>
+                Start Scanning
+            </button>
+</section>
+<section class="w-full grid grid-cols-1 gap-stack-lg mb-8">
+<div class="bg-white p-inset-stretch rounded-3xl border border-zinc-100 shadow-sm flex items-start gap-4">
+<div class="w-12 h-12 rounded-2xl bg-[#4A90E2]/10 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-secondary" data-icon="bolt" style="font-variation-settings: 'FILL' 1;">bolt</span>
+</div>
+<div>
+<h3 class="font-title-md text-on-surface mb-1">Fast Scanning</h3>
+<p class="font-body-md text-tertiary">Instant recognition even in low-light environments.</p>
+</div>
+</div>
+<div class="bg-white p-inset-stretch rounded-3xl border border-zinc-100 shadow-sm flex items-start gap-4">
+<div class="w-12 h-12 rounded-2xl bg-[#4A90E2]/10 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-secondary" data-icon="history">history</span>
+</div>
+<div>
+<h3 class="font-title-md text-on-surface mb-1">History Tracking</h3>
+<p class="font-body-md text-tertiary">Keep a secure log of all your previous scans and tickets.</p>
+</div>
+</div>
+<div class="bg-white p-inset-stretch rounded-3xl border border-zinc-100 shadow-sm flex items-start gap-4">
+<div class="w-12 h-12 rounded-2xl bg-[#4A90E2]/10 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-secondary" data-icon="event_available" style="font-variation-settings: 'FILL' 1;">event_available</span>
+</div>
+<div>
+<h3 class="font-title-md text-on-surface mb-1">Event Integration</h3>
+<p class="font-body-md text-tertiary">Automatically sync tickets with your digital event calendar.</p>
+</div>
+</div>
+</section>
+<section class="w-full mb-12">
+<div class="bg-primary-container/10 p-inset-stretch rounded-[32px] border border-primary-container/20 flex flex-col gap-4">
+<div class="flex justify-between items-center">
+<span class="font-label-lg text-primary uppercase tracking-wider">New Update</span>
+<span class="bg-white px-3 py-1 rounded-full text-[10px] font-bold text-primary shadow-sm">v2.4</span>
+</div>
+<h4 class="font-headline-md text-on-primary-container leading-tight">Better Event Detection is Here</h4>
+<p class="font-body-md text-on-primary-container/80">Experience smoother transitions when scanning multi-event passcards.</p>
+</div>
+</section>
+</main>
+<nav class="fixed bottom-0 left-0 w-full flex justify-around items-center px-4 pb-safe pt-2 h-20 bg-white/95 dark:bg-zinc-950/95 backdrop-blur-md border-t border-zinc-100 dark:border-zinc-800 shadow-[0_-2px_10px_rgba(0,0,0,0.05)] z-50">
+<a class="flex flex-col items-center justify-center bg-[#4A90E2]/10 text-[#4A90E2] rounded-2xl px-5 py-1 active:scale-90 transition-transform duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="home" style="font-variation-settings: 'FILL' 1;">home</span>
+<span class="font-['Space_Grotesk'] text-[12px] font-medium">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-zinc-500 dark:text-zinc-400 py-1 hover:text-[#FF6B35] dark:hover:text-[#FF6B35] active:scale-90 transition-transform duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="history">history</span>
+<span class="font-['Space_Grotesk'] text-[12px] font-medium">History</span>
+</a>
+<a class="flex flex-col items-center justify-center text-zinc-500 dark:text-zinc-400 py-1 hover:text-[#FF6B35] dark:hover:text-[#FF6B35] active:scale-90 transition-transform duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-['Space_Grotesk'] text-[12px] font-medium">Settings</span>
+</a>
+</nav>
+</body></html>
