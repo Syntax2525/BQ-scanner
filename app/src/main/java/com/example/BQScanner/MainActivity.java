@@ -40,9 +40,13 @@ public class MainActivity extends AppCompatActivity {
     private void setupViews() {
         Button btnScanQR = findViewById(R.id.btnScanQR);
         Button btnViewHistory = findViewById(R.id.btnViewHistory);
+        Button btnScanDocument = findViewById(R.id.btnScanDocument);
+        Button btnScanId = findViewById(R.id.btnScanId);
 
         btnScanQR.setOnClickListener(v -> startBarcodeScanner());
         btnViewHistory.setOnClickListener(v -> showScanHistory());
+        btnScanDocument.setOnClickListener(v -> startDocumentScan("document"));
+        btnScanId.setOnClickListener(v -> startDocumentScan("id"));
     }
 
     private void setupQRScannerLauncher() {
@@ -74,12 +78,12 @@ public class MainActivity extends AppCompatActivity {
     }
 
     @Override
-    public void onRequestPermissionsResult(int requestCode, @NonNull String[] permissions, 
+    public void onRequestPermissionsResult(int requestCode, @NonNull String[] permissions,
                                          @NonNull int[] grantResults) {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults);
         if (requestCode == 1001) {
             if (grantResults.length > 0 && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
-                Intent intent = new Intent(this, SimpleQRScannerActivity.class);
+                Intent intent = new Intent(this, QRScannerActivity.class);
                 qrScannerLauncher.launch(intent);
             } else {
                 Toast.makeText(this, getString(R.string.camera_permission_required), Toast.LENGTH_LONG).show();
@@ -139,6 +143,12 @@ public class MainActivity extends AppCompatActivity {
 
     private void showScanHistory() {
         Intent intent = new Intent(this, ScannedHistoryActivity.class);
+        startActivity(intent);
+    }
+
+    private void startDocumentScan(String mode) {
+        Intent intent = new Intent(this, DocumentScanActivity.class);
+        intent.putExtra(DocumentScanActivity.EXTRA_MODE, mode);
         startActivity(intent);
     }
 }

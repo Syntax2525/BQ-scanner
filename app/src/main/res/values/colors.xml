@@ -2,21 +2,23 @@
 <resources>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
-    <color name="blue">#2196F3</color>
-    <color name="yellow">#FFC107</color>
-    
-    <!-- BQScanner Brand Colors -->
-    <color name="BQScanner_primary">#FF6B35</color>
-    <color name="BQScanner_primary_dark">#E55A2B</color>
-    <color name="BQScanner_secondary">#4A90E2</color>
-    <color name="BQScanner_accent">#7ED321</color>
-    <color name="BQScanner_background">#FAFAFA</color>
+    <color name="blue">#2563EB</color>
+    <color name="yellow">#F59E0B</color>
+    <color name="green">#16A34A</color>
+
+    <!-- Brand / UI colors -->
+    <color name="BQScanner_primary">#2563EB</color>
+    <color name="BQScanner_primary_dark">#1D4ED8</color>
+    <color name="BQScanner_secondary">#0EA5E9</color>
+    <color name="BQScanner_accent">#10B981</color>
+    <color name="BQScanner_background">#F5F7FB</color>
     <color name="BQScanner_surface">#FFFFFF</color>
-    <color name="BQScanner_surface_variant">#E8E8E8</color>
-    <color name="BQScanner_text">#333333</color>
-    <color name="BQScanner_text_secondary">#666666</color>
-    <color name="BQScanner_text_light">#999999</color>
-    <color name="BQScanner_error">#FF4444</color>
-    <color name="BQScanner_success">#4CAF50</color>
-    <color name="green">#4CAF50</color>
+    <color name="BQScanner_surface_variant">#E5EAF2</color>
+    <color name="BQScanner_text">#111827</color>
+    <color name="BQScanner_text_secondary">#6B7280</color>
+    <color name="BQScanner_text_light">#9CA3AF</color>
+    <color name="BQScanner_error">#DC2626</color>
+    <color name="BQScanner_success">#16A34A</color>
+    <color name="BQScanner_outline">#D7DEEA</color>
+    <color name="BQScanner_primary_container">#E8F0FF</color>
 </resources>

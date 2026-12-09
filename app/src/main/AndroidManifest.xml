@@ -7,6 +7,12 @@
     <uses-feature android:name="android.hardware.camera" android:required="true" />
     <uses-feature android:name="android.hardware.camera.autofocus" android:required="false" />
 
+    <queries>
+        <intent>
+            <action android:name="android.media.action.IMAGE_CAPTURE" />
+        </intent>
+    </queries>
+
     <application
         android:allowBackup="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
@@ -16,6 +22,16 @@
         android:roundIcon="@drawable/pscanner"
         android:supportsRtl="true"
         android:theme="@style/Theme.BQScanner" >
+
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.fileprovider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/file_paths" />
+        </provider>
         <activity
             android:name=".MainActivity"
             android:exported="true" >
@@ -43,6 +59,12 @@
             android:exported="false"
             android:theme="@style/Theme.BQScanner"
             tools:ignore="MissingClass" />
+
+        <activity
+            android:name=".DocumentScanActivity"
+            android:exported="false"
+            android:screenOrientation="portrait"
+            android:theme="@style/Theme.BQScanner" />
     </application>
 
 </manifest>

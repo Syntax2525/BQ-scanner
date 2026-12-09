@@ -1,123 +1,149 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/historyRoot"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/BQScanner_background"
-    android:padding="16dp">
+    android:orientation="vertical">
 
     <LinearLayout
         android:layout_width="match_parent"
-        android:layout_marginTop="8dp"
         android:layout_height="wrap_content"
-        android:orientation="vertical">
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="20dp"
+        android:paddingTop="20dp"
+        android:paddingEnd="20dp"
+        android:paddingBottom="12dp">
 
         <LinearLayout
-            android:layout_width="match_parent"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:orientation="horizontal"
-            android:gravity="center_vertical"
-            android:layout_marginBottom="16dp">
+            android:layout_weight="1"
+            android:orientation="vertical">
 
             <TextView
-                android:layout_width="match_parent"
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
-                android:layout_weight="8"
                 android:text="@string/scanned_qr_codes_and_barcodes"
                 android:textColor="@color/BQScanner_text"
-                android:textSize="24sp"
+                android:textSize="26sp"
                 android:textStyle="bold" />
 
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="Review and manage your recent scans"
+                android:textColor="@color/BQScanner_text_secondary"
+                android:textSize="14sp" />
         </LinearLayout>
 
-        <Button
+        <com.google.android.material.button.MaterialButton
             android:id="@+id/clearAllButton"
-            android:layout_marginTop="8dp"
+            style="@style/Widget.Material3.Button.TextButton"
             android:layout_width="wrap_content"
-            android:backgroundTint="@color/blue"
             android:layout_height="wrap_content"
-            android:layout_gravity="center"
             android:text="@string/clear_all_scanned"
-            android:textAllCaps="false" />
+            android:textAllCaps="false"
+            android:textColor="@color/BQScanner_error" />
+    </LinearLayout>
 
-        <HorizontalScrollView
-            android:layout_width="match_parent"
+    <HorizontalScrollView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingStart="20dp"
+        android:paddingEnd="20dp"
+        android:scrollbars="none">
+
+        <LinearLayout
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginBottom="16dp"
-            android:scrollbars="none">
+            android:orientation="horizontal"
+            android:paddingBottom="8dp">
 
-            <LinearLayout
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/allButton"
                 android:layout_width="wrap_content"
-                android:layout_marginTop="8dp"
-                android:layout_height="wrap_content"
-                android:orientation="horizontal"
-                android:paddingBottom="4dp"
-                android:dividerPadding="8dp">
+                android:layout_height="40dp"
+                android:layout_marginEnd="8dp"
+                android:minHeight="0dp"
+                android:text="@string/all"
+                android:textAllCaps="false"
+                android:textColor="@color/white"
+                app:backgroundTint="@color/BQScanner_primary"
+                app:cornerRadius="20dp" />
 
-                <Button
-                    android:id="@+id/allButton"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:backgroundTint="@color/BQScanner_primary"
-                    android:textColor="@color/white"
-                    android:text="@string/all"
-                    android:padding="12dp"
-                    android:layout_marginEnd="8dp"
-                    android:layout_marginBottom="4dp"
-                    android:stateListAnimator="@null" />
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/urlsButton"
+                style="@style/Widget.Material3.Button.OutlinedButton"
+                android:layout_width="wrap_content"
+                android:layout_height="40dp"
+                android:layout_marginEnd="8dp"
+                android:minHeight="0dp"
+                android:text="@string/urls"
+                android:textAllCaps="false"
+                android:textColor="@color/BQScanner_text"
+                app:cornerRadius="20dp"
+                app:strokeColor="@color/BQScanner_outline" />
 
-                <Button
-                    android:id="@+id/urlsButton"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:backgroundTint="@color/BQScanner_primary"
-                    android:textColor="@color/white"
-                    android:text="@string/urls"
-                    android:padding="12dp"
-                    android:layout_marginEnd="8dp"
-                    android:layout_marginBottom="4dp"
-                    android:stateListAnimator="@null" />
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/wifiButton"
+                style="@style/Widget.Material3.Button.OutlinedButton"
+                android:layout_width="wrap_content"
+                android:layout_height="40dp"
+                android:layout_marginEnd="8dp"
+                android:minHeight="0dp"
+                android:text="@string/wifi"
+                android:textAllCaps="false"
+                android:textColor="@color/BQScanner_text"
+                app:cornerRadius="20dp"
+                app:strokeColor="@color/BQScanner_outline" />
 
-                <Button
-                    android:id="@+id/wifiButton"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:backgroundTint="@color/BQScanner_primary"
-                    android:textColor="@color/white"
-                    android:text="@string/wifi"
-                    android:padding="12dp"
-                    android:layout_marginEnd="8dp"
-                    android:layout_marginBottom="4dp"
-                    android:stateListAnimator="@null" />
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/productsButton"
+                style="@style/Widget.Material3.Button.OutlinedButton"
+                android:layout_width="wrap_content"
+                android:layout_height="40dp"
+                android:minHeight="0dp"
+                android:text="@string/products"
+                android:textAllCaps="false"
+                android:textColor="@color/BQScanner_text"
+                app:cornerRadius="20dp"
+                app:strokeColor="@color/BQScanner_outline" />
+        </LinearLayout>
+    </HorizontalScrollView>
 
-                <Button
-                    android:id="@+id/productsButton"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:backgroundTint="@color/BQScanner_primary"
-                    android:textColor="@color/white"
-                    android:text="@string/products"
-                    android:padding="12dp"
-                    android:layout_marginBottom="4dp"
-                    android:stateListAnimator="@null" />
-            </LinearLayout>
-        </HorizontalScrollView>
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="true"
+        android:paddingStart="20dp"
+        android:paddingTop="8dp"
+        android:paddingEnd="20dp"
+        android:paddingBottom="16dp">
 
         <LinearLayout
             android:id="@+id/qrCodesContainer"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical" />
+    </ScrollView>
 
-        <Button
-            android:id="@+id/backButton"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:backgroundTint="@color/green"
-            android:text="@string/back"
-            android:textAllCaps="false"
-            android:layout_marginTop="24dp" />
-    </LinearLayout>
-</ScrollView>
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/backButton"
+        style="@style/Widget.Material3.Button.OutlinedButton"
+        android:layout_width="match_parent"
+        android:layout_height="52dp"
+        android:layout_marginStart="20dp"
+        android:layout_marginEnd="20dp"
+        android:layout_marginBottom="20dp"
+        android:text="@string/back"
+        android:textAllCaps="false"
+        android:textColor="@color/BQScanner_text"
+        app:cornerRadius="14dp"
+        app:strokeColor="@color/BQScanner_outline" />
 
+</LinearLayout>

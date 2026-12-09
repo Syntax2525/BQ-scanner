@@ -40,14 +40,12 @@ public class ScannedHistoryActivity extends AppCompatActivity {
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_scanned_history);
 
-        // Handle window insets for edge-to-edge display
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.qrCodesContainer), (v, insets) -> {
+        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.historyRoot), (v, insets) -> {
             Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;
         });
 
-        // Initialize views and QRCodeManager
         qrCodesContainer = findViewById(R.id.qrCodesContainer);
         clearAllButton = findViewById(R.id.clearAllButton);
         backButton = findViewById(R.id.backButton);
@@ -57,10 +55,9 @@ public class ScannedHistoryActivity extends AppCompatActivity {
         productsButton = findViewById(R.id.productsButton);
         qrCodeManager = new QRCodeManager(this);
 
-        // Load and display scanned codes
         displayScannedCodes();
+        updateFilterButtons();
 
-        // Set up button click listeners
         clearAllButton.setOnClickListener(v -> clearAllScannedCodes());
         backButton.setOnClickListener(v -> finish());
         allButton.setOnClickListener(v -> updateFilter("all"));
@@ -132,7 +129,25 @@ public class ScannedHistoryActivity extends AppCompatActivity {
 
     private void updateFilter(String filter) {
         currentFilter = filter;
+        updateFilterButtons();
         displayScannedCodes();
+    }
+
+    private void updateFilterButtons() {
+        styleFilterButton(allButton, "all".equals(currentFilter));
+        styleFilterButton(urlsButton, "urls".equals(currentFilter));
+        styleFilterButton(wifiButton, "wifi".equals(currentFilter));
+        styleFilterButton(productsButton, "products".equals(currentFilter));
+    }
+
+    private void styleFilterButton(Button button, boolean selected) {
+        if (selected) {
+            button.setBackgroundTintList(android.content.res.ColorStateList.valueOf(getResources().getColor(R.color.BQScanner_primary, null)));
+            button.setTextColor(getResources().getColor(R.color.white, null));
+        } else {
+            button.setBackgroundTintList(android.content.res.ColorStateList.valueOf(getResources().getColor(R.color.BQScanner_surface, null)));
+            button.setTextColor(getResources().getColor(R.color.BQScanner_text, null));
+        }
     }
 
     private boolean isUrl(String code) {

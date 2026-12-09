@@ -59,9 +59,13 @@ public class QRResultDialog extends DialogFragment {
         TextView tvQrContent = view.findViewById(R.id.tvQrContent);
         MaterialButton btnCopy = view.findViewById(R.id.btnCopy);
         MaterialButton btnOpen = view.findViewById(R.id.btnOpen);
+        MaterialButton btnShare = view.findViewById(R.id.btnShare);
         View btnClose = view.findViewById(R.id.btnClose);
 
         tvQrContent.setText(qrContent);
+
+        boolean isUrl = isValidUrl(qrContent);
+        btnOpen.setVisibility(isUrl ? View.VISIBLE : View.GONE);
 
         btnCopy.setOnClickListener(v -> {
             copyToClipboard();
@@ -76,6 +80,8 @@ public class QRResultDialog extends DialogFragment {
                 listener.onOpenClicked(qrContent);
             }
         });
+
+        btnShare.setOnClickListener(v -> shareContent());
 
         btnClose.setOnClickListener(v -> dismiss());
     }
@@ -105,14 +111,11 @@ public class QRResultDialog extends DialogFragment {
                 intent.setData(Uri.parse(qrContent));
                 intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
                 startActivity(intent);
-                
-                // Show success message
-                String message = isBQScannerQRCode(qrContent) ? 
-                    getString(R.string.opening_BQScanner_event) : 
+
+                String message = isBQScannerQRCode(qrContent) ?
+                    getString(R.string.opening_BQScanner_event) :
                     getString(R.string.opening_url_browser);
                 Toast.makeText(getContext(), message, Toast.LENGTH_SHORT).show();
-                
-                // Close dialog after opening
                 dismiss();
             } catch (Exception e) {
                 Toast.makeText(getContext(), getString(R.string.could_not_open_url), Toast.LENGTH_SHORT).show();
@@ -120,6 +123,13 @@ public class QRResultDialog extends DialogFragment {
         } else {
             Toast.makeText(getContext(), getString(R.string.not_valid_url), Toast.LENGTH_SHORT).show();
         }
+    }
+
+    private void shareContent() {
+        Intent shareIntent = new Intent(Intent.ACTION_SEND);
+        shareIntent.setType("text/plain");
+        shareIntent.putExtra(Intent.EXTRA_TEXT, qrContent);
+        startActivity(Intent.createChooser(shareIntent, getString(R.string.share)));
     }
 
     private boolean isBQScannerQRCode(String content) {
